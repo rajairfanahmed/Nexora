@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+  /* =========================================================
+     BASE LAYOUT
+     ========================================================= */
+
+  --background: 0 0% 2%;            /* #050505 Deep Obsidian */
+  --foreground: 0 0% 98%;          /* #F9F9F9 */
+
+  /* =========================================================
+     ELEVATION SYSTEM
+     ========================================================= */
+
+  --surface-0: 0 0% 2%;             /* app background */
+  --surface-1: 0 0% 5%;             /* page sections */
+  --surface-2: 0 0% 8%;             /* cards */
+  --surface-3: 0 0% 12%;            /* hover */
+  --surface-4: 0 0% 16%;            /* active */
+
+  --card: 0 0% 5%;                 /* Darker cards */
+  --card-foreground: 0 0% 98%;
+
+  --popover: 0 0% 5%;
+  --popover-foreground: 0 0% 98%;
+
+  /* ... (color variables) ... */
+
+  /* =========================================================
+     SHAPE
+     ========================================================= */
+
+  --radius: 0.5rem; /* Sharper corners for modern look */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased relative min-h-screen overflow-x-hidden selection:bg-blue-500/30 selection:text-white cursor-default;
+  }
+}
+
+@layer utilities {
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 50;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+  }
+  
+  .text-display {
+    @apply tracking-tighter font-extrabold;
+  }
+
+  .glass {
+    @apply bg-black/10 backdrop-blur-xl border border-white/5;
+  }
+  
+  /* Hide scrollbar for Lenis */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+  
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+}

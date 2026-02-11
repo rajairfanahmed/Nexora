@@ -1,0 +1,47 @@
+:root {
+  /* Colors */
+  --color-primary: #FF0000;
+  --color-secondary: #3EA6FF;
+  --color-accent: #FFB000;
+  --color-background: #0F0F0F;
+  --color-foreground: #FFFFFF;
+  --color-muted: #AAAAAA;
+  --color-border: #272727;
+  --color-destructive: #CC0000;
+
+  /* Typography */
+  --font-family: "Roboto";
+  --font-family-mono: "Fira Code, monospace";
+  --letter-spacing: normal;
+
+  /* Effects */
+  --border-radius: 8px;
+  --shadow-color: #000000;
+  --shadow-opacity: 0.1;
+  --shadow-blur: 8px;
+  --shadow-spread: 0px;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 4px;
+
+  /* Spacing */
+  --spacing: comfortable;
+}
+
+
+
+:root {
+  --primary: #FF0000;
+  --secondary: #3EA6FF;
+  --accent: #FFB000;
+
+  --background: #0F0F0F;
+  --foreground: #FFFFFF;
+
+  --muted: #AAAAAA;
+  --border: #272727;
+
+  --destructive: #CC0000;
+
+  --card: #181818;
+  --hover: #272727;
+}
